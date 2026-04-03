@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Blind Hiring</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        .resume-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .candidate-id {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 600px;
+            overflow-y: auto;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .score {
+            font-size: 1.1em;
+            color: #28a745;
+            font-weight: bold;
+        }
+        form {
+            margin: 15px 0;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 8px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #eee;
+            margin: 20px 0;
+        }
+        .note {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Admin Dashboard - Blind Hiring Mode</h2>
+    <p style="text-align:center; color:#666;">
+        Personal details (Name, Phone, Email, LinkedIn, etc.) have been automatically removed for fair evaluation.
+    </p>
+
+    <a href="/logout" style="float:right; margin-bottom:20px;">Logout</a>
+
+    {% for r in data %}
+    <div class="resume-card">
+        <p class="candidate-id">Candidate ID: {{ r.candidate_id }}</p>
+
+        <p><strong>Score:</strong> <span class="score">{{ r.score }} / 100</span></p>
+        <p><strong>Reason:</strong> {{ r.reason if r.reason else 'No specific keywords matched' }}</p>
+
+        <p><strong>Anonymized Resume (Full View):</strong></p>
+        <pre>{{ r.anonymized_text }}</pre>
+
+        <form method="post" action="/comment/{{ r._id }}">
+            <input type="text" name="comment" placeholder="Add your comment / feedback here..." value="{{ r.admin_comment }}">
+            <button type="submit">Save Comment</button>
+        </form>
+
+        {% if r.admin_comment %}
+        <p><strong>Your Previous Comment:</strong> {{ r.admin_comment }}</p>
+        {% endif %}
+
+        <hr>
+    </div>
+    {% endfor %}
+
+    {% if not data %}
+    <p style="text-align:center; color:#888;">No resumes uploaded yet.</p>
+    {% endif %}
+
+</body>
+</html>

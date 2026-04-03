@@ -1,0 +1,6 @@
+flask
+pymongo
+spacy
+PyMuPDF
+python-docx
+scikit-learn
